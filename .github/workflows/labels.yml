@@ -8,29 +8,19 @@ permissions:
   contents: read
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - 'master'
     paths:
-      - '.github/labels.yml'
       - '.github/workflows/labels.yml'
   pull_request:
     paths:
-      - '.github/labels.yml'
       - '.github/workflows/labels.yml'
 
 jobs:
   labeler:
-    runs-on: ubuntu-latest
+    uses: portapps/.github/.github/workflows/app-labels.yml@0f455f81082c173d5b1a2d6e0e821096a2bb9f50 # v1.5.0
     permissions:
       contents: read # same as global permissions
       issues: write # required to update labels
-    steps:
-      -
-        name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      -
-        name: Run Labeler
-        uses: crazy-max/ghaction-github-labeler@548a7c3603594ec17c819e1239f281a3b801ab4d # v6.0.0
-        with:
-          dry-run: ${{ github.event_name == 'pull_request' }}
