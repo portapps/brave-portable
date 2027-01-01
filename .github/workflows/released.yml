@@ -13,7 +13,7 @@ on:
 
 jobs:
   virustotal:
-    uses: portapps/.github/.github/workflows/app-virustotal.yml@e5160763f75f635b71a10d8162c004e7f88a1a87 # v1.4.1
+    uses: portapps/.github/.github/workflows/app-virustotal.yml@0f455f81082c173d5b1a2d6e0e821096a2bb9f50 # v1.5.0
     permissions:
       contents: write # required to write GitHub Release body
     secrets:
